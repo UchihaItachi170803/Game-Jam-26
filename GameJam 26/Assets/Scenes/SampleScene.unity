@@ -152,8 +152,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 1
-  maxHealth: 100
 --- !u!58 &420318716
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -202,12 +200,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9d03d73d01e274db1c64cb14632f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrowdSeparation
-  radius: 0.5
-  skin: 0.05
-  unitLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  bIsSeperated: 0
 --- !u!212 &420318719
 SpriteRenderer:
   serializedVersion: 2
@@ -294,20 +286,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81229e62f8726d4893c421d2e293708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitAI
-  speed: 3
-  followTarget: {fileID: 0}
-  followDistance: 2
-  chaseRange: 8
-  attackRange: 1.2
-  disengageRange: 12
-  damage: 10
-  attackCooldown: 1
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 72
-  bIsEngagedChangeTarget: 0
-  detectionInterval: 0.2
-  currentState: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,7 +520,7 @@ GameObject:
   - component: {fileID: 638076012}
   - component: {fileID: 638076013}
   - component: {fileID: 638076014}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636,14 +614,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5d23826e688c154eb19568011bfffbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  Speed: 5
-  AttackPlaceHolder: {fileID: 2090075352}
-  Radius: 1.02
-  Distance: 0
-  layer:
-    serializedVersion: 2
-    m_Bits: 256
-  separation: {fileID: 1628870047}
 --- !u!114 &638076013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,8 +626,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 0
-  maxHealth: 100
 --- !u!58 &638076014
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -727,8 +695,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 1
-  maxHealth: 100
 --- !u!58 &642405078
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -777,12 +743,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9d03d73d01e274db1c64cb14632f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrowdSeparation
-  radius: 0.5
-  skin: 0.05
-  unitLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  bIsSeperated: 0
 --- !u!212 &642405081
 SpriteRenderer:
   serializedVersion: 2
@@ -869,20 +829,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81229e62f8726d4893c421d2e293708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitAI
-  speed: 3
-  followTarget: {fileID: 0}
-  followDistance: 2
-  chaseRange: 8
-  attackRange: 1.2
-  disengageRange: 12
-  damage: 10
-  attackCooldown: 1
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 72
-  bIsEngagedChangeTarget: 0
-  detectionInterval: 0.2
-  currentState: 0
 --- !u!1 &950184654
 GameObject:
   m_ObjectHideFlags: 0
@@ -916,8 +862,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 1
-  maxHealth: 100
 --- !u!58 &950184656
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -966,12 +910,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9d03d73d01e274db1c64cb14632f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrowdSeparation
-  radius: 0.5
-  skin: 0.05
-  unitLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  bIsSeperated: 0
 --- !u!212 &950184659
 SpriteRenderer:
   serializedVersion: 2
@@ -1058,20 +996,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81229e62f8726d4893c421d2e293708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitAI
-  speed: 3
-  followTarget: {fileID: 0}
-  followDistance: 2
-  chaseRange: 8
-  attackRange: 1.2
-  disengageRange: 12
-  damage: 10
-  attackCooldown: 1
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 72
-  bIsEngagedChangeTarget: 0
-  detectionInterval: 0.2
-  currentState: 0
 --- !u!1 &1223129359
 GameObject:
   m_ObjectHideFlags: 0
@@ -1142,11 +1066,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 422cc54fe4a26464293663705156f6df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  m_Target: {fileID: 638076009}
-  Speed: 3
-  SeperationDistance: 2
-  separation: {fileID: 1223129362}
-  AI: {fileID: 1628870050}
 --- !u!114 &1223129362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1159,12 +1078,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9d03d73d01e274db1c64cb14632f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrowdSeparation
-  radius: 0.5
-  skin: 0.05
-  unitLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  bIsSeperated: 0
 --- !u!212 &1223129363
 SpriteRenderer:
   serializedVersion: 2
@@ -1251,8 +1164,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 0
-  maxHealth: 100
 --- !u!114 &1223129366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1265,20 +1176,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81229e62f8726d4893c421d2e293708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitAI
-  speed: 3
-  followTarget: {fileID: 638076011}
-  followDistance: 2
-  chaseRange: 8
-  attackRange: 1.2
-  disengageRange: 12
-  damage: 50
-  attackCooldown: 1
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  bIsEngagedChangeTarget: 0
-  detectionInterval: 0.2
-  currentState: 0
 --- !u!1 &1483828716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,11 +1246,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 422cc54fe4a26464293663705156f6df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  m_Target: {fileID: 638076009}
-  Speed: 3
-  SeperationDistance: 2
-  separation: {fileID: 1483828719}
-  AI: {fileID: 1628870050}
 --- !u!114 &1483828719
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1366,12 +1258,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9d03d73d01e274db1c64cb14632f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrowdSeparation
-  radius: 0.5
-  skin: 0.05
-  unitLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  bIsSeperated: 0
 --- !u!212 &1483828720
 SpriteRenderer:
   serializedVersion: 2
@@ -1458,8 +1344,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 0
-  maxHealth: 100
 --- !u!114 &1483828723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1472,20 +1356,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81229e62f8726d4893c421d2e293708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitAI
-  speed: 3
-  followTarget: {fileID: 638076011}
-  followDistance: 2
-  chaseRange: 8
-  attackRange: 1.2
-  disengageRange: 12
-  damage: 50
-  attackCooldown: 1
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  bIsEngagedChangeTarget: 0
-  detectionInterval: 0.2
-  currentState: 0
 --- !u!1 &1628870043
 GameObject:
   m_ObjectHideFlags: 0
@@ -1594,11 +1464,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 422cc54fe4a26464293663705156f6df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  m_Target: {fileID: 638076009}
-  Speed: 3
-  SeperationDistance: 2
-  separation: {fileID: 1628870047}
-  AI: {fileID: 1628870050}
 --- !u!114 &1628870047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1611,12 +1476,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9d03d73d01e274db1c64cb14632f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrowdSeparation
-  radius: 0.5
-  skin: 0.05
-  unitLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  bIsSeperated: 0
 --- !u!58 &1628870048
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1665,8 +1524,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 0
-  maxHealth: 100
 --- !u!114 &1628870050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1679,20 +1536,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81229e62f8726d4893c421d2e293708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitAI
-  speed: 3
-  followTarget: {fileID: 638076011}
-  followDistance: 2
-  chaseRange: 8
-  attackRange: 1.2
-  disengageRange: 12
-  damage: 50
-  attackCooldown: 1
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  bIsEngagedChangeTarget: 0
-  detectionInterval: 0.2
-  currentState: 0
 --- !u!1 &1681924049
 GameObject:
   m_ObjectHideFlags: 0
@@ -1763,11 +1606,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 422cc54fe4a26464293663705156f6df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  m_Target: {fileID: 638076009}
-  Speed: 3
-  SeperationDistance: 2
-  separation: {fileID: 1681924052}
-  AI: {fileID: 1628870050}
 --- !u!114 &1681924052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1780,12 +1618,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9d03d73d01e274db1c64cb14632f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrowdSeparation
-  radius: 0.5
-  skin: 0.05
-  unitLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  bIsSeperated: 0
 --- !u!212 &1681924053
 SpriteRenderer:
   serializedVersion: 2
@@ -1872,8 +1704,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2065524f4d2b1aa4f92aa49131fdd631, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatUnit
-  team: 0
-  maxHealth: 100
 --- !u!114 &1681924056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1886,20 +1716,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c81229e62f8726d4893c421d2e293708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitAI
-  speed: 3
-  followTarget: {fileID: 0}
-  followDistance: 2
-  chaseRange: 8
-  attackRange: 1.2
-  disengageRange: 12
-  damage: 50
-  attackCooldown: 1
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  bIsEngagedChangeTarget: 0
-  detectionInterval: 0.2
-  currentState: 0
 --- !u!1 &2090075352
 GameObject:
   m_ObjectHideFlags: 0
@@ -1909,7 +1725,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2090075353}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: PlaceHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
