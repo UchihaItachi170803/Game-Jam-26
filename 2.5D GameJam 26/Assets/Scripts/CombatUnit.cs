@@ -80,7 +80,7 @@ public class CombatUnit : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage,CombatUnit attacker = null)
     {
         if (!IsAlive)
             return;
