@@ -1,5 +1,4 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public enum Team
@@ -8,19 +7,24 @@ public enum Team
     Enemy
 }
 
-
 public class CombatUnit : MonoBehaviour
 {
     public Team team;
+
+    [Header("Health")]
+    [SerializeField] private float maxHealth = 100f;
+
+    [Header("Effects")]
     [SerializeField] private HitFlash FlashEffect;
     [SerializeField] private GameObject FloatingText;
-    [SerializeField] private float maxHealth = 100f;
-    private float newHealth;
 
-    [SerializeField] private float knockBackForce;
+    [Header("Knockback")]
+    [SerializeField] private float knockBackForce = 1f;
 
     [Header("References")]
     [SerializeField] private Transform PlaceHolder;
+
+    private CrowdSeparation separation;
 
     public float Health { get; private set; }
 
@@ -32,7 +36,8 @@ public class CombatUnit : MonoBehaviour
     private void Awake()
     {
         Health = maxHealth;
-        newHealth = maxHealth;
+
+        separation = GetComponent<CrowdSeparation>();
     }
 
     public bool TryEngage(CombatUnit target)
@@ -76,16 +81,17 @@ public class CombatUnit : MonoBehaviour
     {
         if (!IsAlive)
             return;
-        transform.Translate(new Vector3(transform.position.x * - knockBackForce,
-            0,transform.position.z));
-        newHealth -= damage;
-        FlashEffect.Flash();
-        if(FloatingText != null)
-        {
-            FloatingTextInvoke();
-        }
 
         Health = Mathf.Max(0, Health - damage);
+
+        if (FlashEffect != null)
+        {
+            FlashEffect.Flash();
+        }
+
+        ApplyKnockback();
+
+        FloatingTextInvoke();
 
         if (Health <= 0)
         {
@@ -94,11 +100,49 @@ public class CombatUnit : MonoBehaviour
         }
     }
 
-    void FloatingTextInvoke()
+    private void ApplyKnockback()
     {
-        Instantiate(FloatingText,PlaceHolder.position, Quaternion.identity);
-        FloatingText.GetComponent<TextMeshPro>().text = newHealth.ToString();
+        if (Opponent == null || separation == null)
+            return;
 
+        
+        Vector3 direction =
+            transform.position - Opponent.transform.position;
+
+        direction.y = 0f;
+        direction.Normalize();
+
+        
+        Vector3 movement = direction * knockBackForce;
+
+        Physics.SyncTransforms();
+
+        
+        movement = separation.GetAllowedMovement(movement);
+
+        transform.position += movement;
+
+        Physics.SyncTransforms();
+    }
+
+    private void FloatingTextInvoke()
+    {
+        if (FloatingText == null || PlaceHolder == null)
+            return;
+
+        GameObject instance = Instantiate(
+            FloatingText,
+            PlaceHolder.position,
+            Quaternion.identity
+        );
+
+        TextMeshPro text =
+            instance.GetComponentInChildren<TextMeshPro>();
+
+        if (text != null)
+        {
+            text.text = Health.ToString("0");
+        }
     }
 
     private void OnDisable()
