@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using FirstGearGames.SmoothCameraShaker;
+using UnityEngine.Rendering.Universal;
 
 public enum Team
 {
@@ -22,7 +24,8 @@ public class CombatUnit : MonoBehaviour
     [SerializeField] private float knockBackForce = 1f;
 
     [Header("References")]
-    [SerializeField] private Transform PlaceHolder;
+    [SerializeField] private Transform UIPlaceHolder;
+    [SerializeField] private ShakeData shakeData;
 
     private CrowdSeparation separation;
 
@@ -83,6 +86,7 @@ public class CombatUnit : MonoBehaviour
             return;
 
         Health = Mathf.Max(0, Health - damage);
+        
 
         if (FlashEffect != null)
         {
@@ -97,6 +101,10 @@ public class CombatUnit : MonoBehaviour
         {
             Disengage();
             Destroy(gameObject);
+        }
+        if (shakeData != null)
+        {
+            CameraShakerHandler.Shake(shakeData);
         }
     }
 
@@ -127,12 +135,12 @@ public class CombatUnit : MonoBehaviour
 
     private void FloatingTextInvoke()
     {
-        if (FloatingText == null || PlaceHolder == null)
+        if (FloatingText == null || UIPlaceHolder == null)
             return;
 
         GameObject instance = Instantiate(
             FloatingText,
-            PlaceHolder.position,
+            UIPlaceHolder.position,
             Quaternion.identity
         );
 
@@ -144,7 +152,29 @@ public class CombatUnit : MonoBehaviour
             text.text = Health.ToString("0");
         }
     }
+    public bool ForceEngage(CombatUnit target)
+    {
+        if (target == null || target == this)
+            return false;
 
+        if (!IsAlive || !target.IsAlive)
+            return false;
+
+        if (!isActiveAndEnabled ||
+            !target.isActiveAndEnabled)
+            return false;
+
+        if (target.team == team)
+            return false;
+
+        if (Opponent == target)
+            return true;
+
+
+        Disengage();
+        target.Disengage();
+        return TryEngage(target);
+    }
     private void OnDisable()
     {
         Disengage();

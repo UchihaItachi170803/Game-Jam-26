@@ -56,33 +56,47 @@ public class PlayerMovement : MonoBehaviour
         if (AttackPlaceHolder == null)
             return;
 
-        bool hasHit = Physics.SphereCast(
-            AttackPlaceHolder.transform.position,
+        Vector3 start = AttackPlaceHolder.transform.position;
+        Vector3 end = start + Vector3.right * Distance;
+
+        Collider[] hits = Physics.OverlapCapsule(
+            start,
+            end,
             Radius,
-            Vector3.right,
-            out RaycastHit hit,
-            Distance,
             layer,
             QueryTriggerInteraction.Ignore
         );
 
-        if (!hasHit)
-            return;
+        CombatUnit closestTarget = null;
+        float closestDistance = float.MaxValue;
 
-        CombatUnit target =
-            hit.collider.GetComponentInParent<CombatUnit>();
-
-        if (target == null || target.team == unit.team)
-            return;
-
-        if (!unit.IsEngaged)
+        foreach (Collider hit in hits)
         {
-            unit.TryEngage(target);
+            CombatUnit target =
+                hit.GetComponentInParent<CombatUnit>();
+
+            if (target == null ||
+                target == unit ||
+                target.team == unit.team ||
+                !target.IsAlive)
+                continue;
+
+            float distance =
+                (target.transform.position - start).sqrMagnitude;
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestTarget = target;
+            }
         }
 
-        if (unit.Opponent == target)
+        if (closestTarget != null)
         {
-            target.TakeDamage(10f);
+            closestTarget.ForceEngage(unit);
+            closestTarget.TakeDamage(10f);
+
+            Debug.Log("Player attacked: " + closestTarget.name);
         }
     }
 
