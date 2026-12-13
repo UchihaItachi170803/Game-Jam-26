@@ -1,0 +1,7 @@
+theme,file_name,display_name,category,width_m,depth_m,height_m,voxels_x,voxels_y_depth,voxels_z_height,triangles,description
+Medieval,house_cottage,Cottage,Village,5.5,4.25,6.5,22,17,26,2558,"Small half-timbered cottage with red tile roof, flower boxes and chimney"
+Medieval,castle_tower_round,Round Tower,Castle,5.5,5.5,18.75,22,22,75,8278,Round tower with conical slate roof and flag; sits on wall corners
+Medieval,tree_oak,Oak Tree,Nature,4.5,4.5,6.5,18,18,26,2610,Broad leafy oak tree
+Gothic,house_crooked_tall,Crooked House (Tall),Village,5.5,5.0,14.75,22,20,59,4760,"Tall, leaning three-storey half-timbered house with jettied floors, purple slate roof and crooked chimney"
+Gothic,gargoyle,Gargoyle Statue,Graveyard,4.0,3.0,6.25,16,12,25,2178,Crouching horned gargoyle with raised bat wings on a carved pedestal; glowing red eyes
+Gothic,tree_dead,Dead Tree,Nature,6.0,7.5,8.0,24,30,32,2960,Large leafless dead tree with spreading claw-like branches and roots

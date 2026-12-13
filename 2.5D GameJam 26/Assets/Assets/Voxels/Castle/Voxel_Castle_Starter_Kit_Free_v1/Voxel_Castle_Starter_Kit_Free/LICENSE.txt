@@ -1,0 +1,59 @@
+VOXEL CASTLE STARTER KIT (FREE) - LICENSE
+=========================================
+
+Copyright (c) 2026 Salah Alrashidi (Ters.co). All rights reserved.
+
+The Voxel Castle Starter Kit ("the Assets") is offered free of charge from
+https://tersco.itch.io. By downloading or using the Assets you agree to
+these terms.
+
+1. WHAT YOU MAY DO
+   a) Use the Assets for free in an unlimited number of personal AND
+      commercial projects: video games, apps, prototypes, game jams,
+      animations, videos, streams, renders, illustrations and promotional
+      material for those projects.
+   b) Modify, recolour, combine and kitbash the Assets as you like.
+   c) Distribute the Assets as part of a finished project (for example
+      inside a compiled or packaged game build), as long as the Assets are
+      not offered on their own or in a way meant for others to extract and
+      reuse them.
+   Credit is not required, but it is appreciated, for example:
+   "Voxel assets by Ters.co - tersco.itch.io".
+
+2. WHAT YOU MAY NOT DO
+   a) Sell, resell, sublicense, or redistribute the raw Assets, or modified
+      versions of them, as assets, whether free or paid. This includes
+      asset packs, model or texture libraries, marketplaces, templates,
+      "source" files and re-uploads. Please link people to the official
+      page instead.
+   b) Claim the Assets, original or modified, as your own original
+      artwork, or register them as a trademark or logo.
+   c) Mint the Assets or derivatives as NFTs, or include them in datasets
+      used to train machine-learning or generative-AI models.
+   d) Use the Assets in projects that are illegal, defamatory or hateful.
+
+3. OWNERSHIP
+   The Assets are licensed, not sold. The author keeps all copyright and
+   ownership. This license is non-exclusive, worldwide, perpetual and free
+   of charge.
+
+4. TERMINATION
+   This license ends automatically if you break its terms. Projects
+   released before the breach in full compliance with these terms are not
+   affected.
+
+5. DISCLAIMER
+   THE ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES,
+   OR OTHER LIABILITY ARISING FROM THE USE OF THE ASSETS.
+
+MORE ASSETS IN THE SAME STYLE AND SCALE
+   Voxel Medieval Castle & Village Pack (25 models)
+     https://tersco.itch.io/voxel-medieval-castle-village-pack
+   Voxel Gothic Vampire Castle & Village Pack (30 models)
+     https://tersco.itch.io/voxel-gothic-vampire-castle-village-pack
+   Voxel Castle Bundle: Medieval + Gothic (55 models)
+     https://tersco.itch.io/voxel-castle-bundle-medieval-gothic
+
+Questions or custom licensing: contact the author through the itch.io
+store page.
