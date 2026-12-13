@@ -39,23 +39,23 @@ public class CrowdSeparation : MonoBehaviour
 
         Vector3 direction = movement.normalized;
 
-        // First, try normal forward movement.
+        
         Vector3 forward = CastMovement(direction, distance);
 
-        // Forward path is clear.
+        
         if (forward.magnitude >= distance - 0.0001f)
             return forward;
 
         bIsSeperated = true;
 
-        // Use normal movement if only slightly blocked.
+       
         if (!enableAvoidance ||
             forward.magnitude >= distance * 0.5f)
         {
             return forward;
         }
 
-        // Try moving around the obstacle.
+        
         Vector3 sideDirection = Quaternion.AngleAxis(
             avoidanceAngle * preferredSide,
             Vector3.up
@@ -65,11 +65,11 @@ public class CrowdSeparation : MonoBehaviour
             sideDirection, distance
         );
 
-        // Preferred side is sufficiently clear.
+        
         if (sideMovement.magnitude >= distance * 0.8f)
             return sideMovement;
 
-        // Try the opposite side.
+       
         Vector3 oppositeDirection = Quaternion.AngleAxis(
             -avoidanceAngle * preferredSide,
             Vector3.up
@@ -86,7 +86,7 @@ public class CrowdSeparation : MonoBehaviour
             sideMovement = oppositeMovement;
         }
 
-        // Choose whichever movement provides more space.
+        
         if (sideMovement.sqrMagnitude > forward.sqrMagnitude)
             return sideMovement;
 
@@ -101,7 +101,6 @@ public class CrowdSeparation : MonoBehaviour
 
         int mask = unitLayer.value;
 
-        // Temporarily ignore units on our own layer.
         if (ignoreSameLayer)
         {
             mask &= ~(1 << gameObject.layer);
