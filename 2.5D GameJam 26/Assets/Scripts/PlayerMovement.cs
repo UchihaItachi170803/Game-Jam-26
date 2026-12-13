@@ -13,12 +13,17 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private CrowdSeparation separation;
+    [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer Renderer;
+
+    private bool bIsAttacking = false;
 
     private CombatUnit unit;
 
     private void Awake()
     {
         unit = GetComponent<CombatUnit>();
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
@@ -32,6 +37,15 @@ public class PlayerMovement : MonoBehaviour
         float vertical = Input.GetAxisRaw("Vertical");
         float horizontal = Input.GetAxisRaw("Horizontal");
 
+        if(horizontal > 0)
+        {
+            Renderer.flipX = true;
+        }
+        if(horizontal < 0)
+        {
+            Renderer.flipX = false;
+        }
+
         Vector3 direction = new Vector3(
             horizontal, 0f, vertical
         ).normalized;
@@ -44,10 +58,21 @@ public class PlayerMovement : MonoBehaviour
         }
 
         transform.position += movement;
-
+        if(vertical != 0f || horizontal != 0f && bIsAttacking != true)
+        {
+            animator.Play("Walk");
+        }
+        else if(bIsAttacking != true)
+        {
+            animator.Play("Idle");
+        }
         Physics.SyncTransforms();
     }
 
+    public void NotAttacking()
+    {
+        bIsAttacking = false;
+    }
     void Attack()
     {
         if (!Input.GetKeyDown(KeyCode.Mouse0))
@@ -55,6 +80,11 @@ public class PlayerMovement : MonoBehaviour
 
         if (AttackPlaceHolder == null)
             return;
+        if(Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            bIsAttacking = true;
+            animator.Play("Attack");
+        }
 
         Vector3 start = AttackPlaceHolder.transform.position;
         Vector3 end = start + Vector3.right * Distance;

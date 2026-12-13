@@ -25,7 +25,7 @@ public class ArrowProjectile : MonoBehaviour
         this.damage = damage;
         this.speed = speed;
         this.targetLayer = targetLayer;
-
+        //transform.rotation = Quaternion.Euler()
         initialized = true;
 
         Destroy(gameObject, lifetime);

@@ -26,6 +26,7 @@ public class CombatUnit : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform UIPlaceHolder;
     [SerializeField] private ShakeData shakeData;
+    [SerializeField] private Animator hurtAnim;
 
     private CrowdSeparation separation;
 
@@ -91,6 +92,11 @@ public class CombatUnit : MonoBehaviour
         if (FlashEffect != null)
         {
             FlashEffect.Flash();
+        }
+
+        if(hurtAnim != null)
+        {
+            hurtAnim.Play("Hurt");
         }
 
         ApplyKnockback();

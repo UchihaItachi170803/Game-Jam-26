@@ -177,7 +177,7 @@ public class ArcherAI : MonoBehaviour
         ArrowProjectile arrow = Instantiate(
             arrowPrefab,
             firePoint.position,
-            Quaternion.LookRotation(direction)
+            Quaternion.Euler(0,0,90)
         );
 
         arrow.Initialize(
