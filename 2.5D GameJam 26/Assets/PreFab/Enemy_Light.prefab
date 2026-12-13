@@ -88,6 +88,9 @@ MonoBehaviour:
   unitLayer:
     serializedVersion: 2
     m_Bits: 128
+  enableAvoidance: 1
+  avoidanceAngle: 80
+  ignoreSameLayer: 0
   bIsSeperated: 0
 --- !u!114 &4635915566230218346
 MonoBehaviour:
@@ -107,7 +110,8 @@ MonoBehaviour:
   FloatingText: {fileID: 4053077779533446150, guid: 2c9f54a95391bbb4cb6113f40cd28835, type: 3}
   knockBackForce: 1.3
   UIPlaceHolder: {fileID: 2253177536090402091}
-  shakeData: {fileID: 11400000, guid: 36c6c4bff321fed4997a853755d04386, type: 2}
+  shakeData: {fileID: 0}
+  hurtAnim: {fileID: 0}
 --- !u!114 &7834359887021501400
 MonoBehaviour:
   m_ObjectHideFlags: 0

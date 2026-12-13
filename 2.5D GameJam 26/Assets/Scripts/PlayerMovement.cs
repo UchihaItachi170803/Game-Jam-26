@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private CrowdSeparation separation;
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer Renderer;
+    [SerializeField] private GameObject InstructionUI;
 
     private bool bIsAttacking = false;
 
@@ -24,12 +25,23 @@ public class PlayerMovement : MonoBehaviour
     {
         unit = GetComponent<CombatUnit>();
         animator = GetComponent<Animator>();
+        if(InstructionUI)
+        {
+            InstructionUI.SetActive(true);
+            Time.timeScale = 0.0f;
+
+        }
     }
 
     private void Update()
     {
         Move();
         Attack();
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            InstructionUI.SetActive(false);
+            Time.timeScale = 1.0f;
+        }
     }
 
     void Move()

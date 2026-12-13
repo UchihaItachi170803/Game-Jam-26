@@ -72,15 +72,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: beb5da21977b87c40951f120365bf89d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 21.46
+      value: -1.85
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: beb5da21977b87c40951f120365bf89d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.68467
+      value: 0.0000029130704
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: beb5da21977b87c40951f120365bf89d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.18823
+      value: 21.21
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: beb5da21977b87c40951f120365bf89d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -189,7 +189,7 @@ MonoBehaviour:
   FloatingText: {fileID: 4053077779533446150, guid: 2c9f54a95391bbb4cb6113f40cd28835, type: 3}
   knockBackForce: 1.3
   UIPlaceHolder: {fileID: 107274555325077401}
-  shakeData: {fileID: 11400000, guid: 53c79a5ccf2b4914cac428c0af292fdc, type: 2}
+  shakeData: {fileID: 0}
   hurtAnim: {fileID: 0}
 --- !u!114 &1008025344458413411
 MonoBehaviour:

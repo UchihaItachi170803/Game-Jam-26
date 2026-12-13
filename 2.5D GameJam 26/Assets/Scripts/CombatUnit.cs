@@ -27,6 +27,7 @@ public class CombatUnit : MonoBehaviour
     [SerializeField] private Transform UIPlaceHolder;
     [SerializeField] private ShakeData shakeData;
     [SerializeField] private Animator hurtAnim;
+    [SerializeField] private GameObject WinUI;
 
     private CrowdSeparation separation;
 
@@ -106,6 +107,10 @@ public class CombatUnit : MonoBehaviour
         if (Health <= 0)
         {
             Disengage();
+            if(WinUI != null)
+            {
+                WinUI.SetActive(true);
+            }
             Destroy(gameObject);
         }
         if (shakeData != null)
